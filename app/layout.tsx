@@ -16,9 +16,22 @@ export const metadata: Metadata = {
     "Full-stack engineer in Bengaluru. Real-time systems, WebRTC calling, notifications, and applied AI.",
   openGraph: {
     title: "Dhruval — full-stack engineer",
-    description:
-      "I build full-stack systems that keep working when the first path fails.",
+    description: "Build things, break things, repeat.",
     url: "https://dhruval.dev",
+    images: [
+      {
+        url: "/og.png?v=20260929",
+        width: 1200,
+        height: 630,
+        alt: "Dhruval — full-stack engineer. Build things, break things, repeat.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dhruval — full-stack engineer",
+    description: "Build things, break things, repeat.",
+    images: ["/og.png?v=20260929"],
   },
   icons: {
     icon:
