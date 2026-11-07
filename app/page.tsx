@@ -1,4 +1,9 @@
+import Link from "next/link";
 import ContactLinks from "@/components/ContactLinks";
+import { ExplorationItems, FirmItems } from "@/components/ContentLists";
+import { getExplorations, getFirms } from "@/lib/content";
+
+const HOME_PREVIEW = 3;
 
 type Item = {
   title: React.ReactNode;
@@ -160,6 +165,8 @@ function RatingChart({ points, peak }: { points: RatingPoint[]; peak: number }) 
 
 export default async function Home() {
   const rapid = await fetchRapidHistory();
+  const explorations = getExplorations();
+  const firms = getFirms();
 
   return (
     <div className="wrap">
@@ -168,6 +175,8 @@ export default async function Home() {
           <a href="#about">About</a>
           <a href="#work">Experience</a>
           <a href="#projects">Projects</a>
+          {explorations.length > 0 && <a href="#exploring">Exploring</a>}
+          {firms.length > 0 && <a href="#firms">Firms</a>}
           <a href="#contact">Connect</a>
         </div>
         <div className="nav-meta">
@@ -194,6 +203,26 @@ export default async function Home() {
         <h2>On my own</h2>
         <Items items={own} />
       </section>
+
+      {explorations.length > 0 && (
+        <section id="exploring">
+          <h2>Exploring</h2>
+          <ExplorationItems items={explorations.slice(0, HOME_PREVIEW)} />
+          <p className="more">
+            <Link href="/exploring">All explorations →</Link>
+          </p>
+        </section>
+      )}
+
+      {firms.length > 0 && (
+        <section id="firms">
+          <h2>Firms I respect</h2>
+          <FirmItems items={firms.slice(0, HOME_PREVIEW)} />
+          <p className="more">
+            <Link href="/firms">All firms →</Link>
+          </p>
+        </section>
+      )}
 
       <section className="now">
         <h2>Now</h2>

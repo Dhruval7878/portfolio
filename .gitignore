@@ -42,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Obsidian vault settings (the content/ folder can be opened as a vault)
+content/.obsidian/
