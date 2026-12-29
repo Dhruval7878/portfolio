@@ -7,6 +7,39 @@ type Item = {
   route?: boolean;
 };
 
+const earlyjobs: Item[] = [
+  {
+    title: (
+      <>
+        <a href="https://rojmitra.in">RojMitra</a> app, from idea to Play Store
+      </>
+    ),
+    body: "A blue-collar hiring app for the partners who source workers. I own almost every feature end to end, from the Flutter app and Node.js API to the admin platform. The first build went in for Play Store review 4 days after I joined.",
+    stack: "Flutter, Riverpod, TypeScript, Node.js, MongoDB, React",
+    route: true,
+  },
+  {
+    title: "Bank account verification before payouts",
+    body: "Integrated Cashfree's Bank Account Verification (BAV) API into the RojMitra app, so a partner's bank account is checked before commission is paid into it.",
+    stack: "Cashfree BAV, Node.js, Flutter",
+    route: true,
+  },
+  {
+    title: "One admin platform, many teams",
+    body: "Grew a single-owner admin panel into a multi-tenant one. Partner firms post jobs, managers run notification campaigns and recruiters onboard field partners, each limited by page-level permissions and record ownership, with a full audit trail.",
+    stack: "React, Express, MongoDB",
+    route: true,
+  },
+  {
+    title: "Fixing app text without a release",
+    body: "All app copy, in 24 languages, is editable from the admin platform and goes live on the next app launch. A wrong string takes minutes to fix.",
+  },
+  {
+    title: "Partner network and commissions",
+    body: "Multi-level sourcing partners with sub-agent teams, configurable commission splits, and one-click transfer of a partner's whole portfolio when they leave.",
+  },
+];
+
 const work: Item[] = [
   {
     title: "In-house calling that replaced a paid vendor",
@@ -32,11 +65,24 @@ const work: Item[] = [
   },
 ];
 
+const internship: Item[] = [
+  {
+    title: "Live order tracking and an automated IVR",
+    body: "Customers and delivery drivers see each other's location in real time over sockets. Also shipped a Twilio phone menu that replaced manual call routing.",
+    stack: "Node.js, Twilio, Vue.js",
+  },
+];
+
 const own: Item[] = [
   {
     title: <a href="https://glorii.in">Glorii</a>,
-    body: "A live women's occasionwear store, built from scratch. Next.js storefront on Cloudflare Workers, Medusa v2 backend on AWS Lightsail, product images on R2, CI/CD for backend deploys. Moved off Vercel to cut hosting cost.",
-    stack: "Next.js, OpenNext, Medusa, PostgreSQL, Nginx",
+    body: "A women's occasionwear store. First built with a Next.js storefront and a Medusa backend, now rebuilt as a single CodeIgniter 4 app on AWS Lightsail.",
+    stack: "PHP, CodeIgniter 4, MySQL, AWS Lightsail",
+  },
+  {
+    title: <a href="https://sgtcclub.com">SGTC Club</a>,
+    body: "A tournament registration platform. Built and ran the Razorpay payment flow end to end, processing payments worth multiple lakhs (INR).",
+    stack: "Next.js, Express, MongoDB, Razorpay, AWS EC2",
   },
   {
     title: "Knock-pattern lock",
@@ -184,10 +230,20 @@ export default async function Home() {
       <section id="work">
         <h2>Work</h2>
         <div className="role">
+          <h3>EarlyJobs</h3>
+          <p>Nov 2026 – present</p>
+        </div>
+        <Items items={earlyjobs} />
+        <div className="role role-next">
           <h3>Digitattva Technolabs</h3>
-          <p>Software engineer, Apr 2025 – Sep 2026</p>
+          <p>Software engineer, Mar 2025 – Aug 2026</p>
         </div>
         <Items items={work} />
+        <div className="role role-next">
+          <h3>Digitattva Technolabs</h3>
+          <p>Software development intern, Oct 2024 – Feb 2025</p>
+        </div>
+        <Items items={internship} />
       </section>
 
       <section id="projects">
@@ -197,6 +253,9 @@ export default async function Home() {
 
       <section className="now">
         <h2>Now</h2>
+        <p>
+          Building the RojMitra app at EarlyJobs.
+        </p>
         <p>
           Learning ML from first principles, commerce background and all. Worked
           through derivatives and backprop to Karpathy&apos;s micrograd; now

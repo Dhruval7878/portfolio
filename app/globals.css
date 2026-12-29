@@ -37,6 +37,7 @@ h2 { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 28px; l
 .role { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .role h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
 .role p { margin: 0; color: var(--muted); }
+.role-next { margin-top: 48px; }
 .item { margin: 0 0 26px; }
 .item h4 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
 .item p { margin: 0; max-width: 62ch; }
