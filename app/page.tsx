@@ -112,6 +112,30 @@ function Items({ items }: { items: Item[] }) {
 
 const CHESS_USERNAME = "dhruval254";
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: "Dhruval Patadiya",
+    url: "https://dhruval.dev",
+    email: "mailto:dhruval0254@gmail.com",
+    jobTitle: "Full-stack engineer",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Bengaluru",
+      addressCountry: "IN",
+    },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "VIT Bhopal" },
+    knowsAbout: ["Flutter", "Node.js", "Next.js", "WebRTC", "Applied AI"],
+    sameAs: [
+      "https://github.com/Dhruval7878",
+      "https://x.com/Dhruval254",
+      "https://linkedin.com/in/dhruval0254",
+    ],
+  },
+};
+
 type RatingPoint = { month: string; rating: number };
 
 async function fetchRapidHistory(): Promise<{
@@ -205,10 +229,19 @@ function RatingChart({ points, peak }: { points: RatingPoint[]; peak: number }) 
 }
 
 export default async function Home() {
-  const rapid = await fetchRapidHistory();
+  const rapid = await fetchRapidHistory().catch(() => ({
+    points: [],
+    peak: 0,
+  }));
 
   return (
     <div className="wrap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <nav className="nav">
         <div className="nav-links">
           <a href="#about">About</a>
@@ -223,6 +256,7 @@ export default async function Home() {
       </nav>
 
       <header id="about">
+        <h1 className="name">Dhruval Patadiya</h1>
         <p className="lede">Build things, break things, repeat.</p>
         <p className="b64">QnVpbGQgdGhpbmdzLCBicmVhayB0aGluZ3MsIHJlcGVhdC4=</p>
       </header>
@@ -277,10 +311,12 @@ export default async function Home() {
           <a href="https://www.chess.com/member/dhruval254">chess</a> since
           2021 — rapid peaked at 1632.
         </p>
-        <details className="chess-chart-toggle">
-          <summary>Show rating chart</summary>
-          <RatingChart points={rapid.points} peak={rapid.peak} />
-        </details>
+        {rapid.points.length > 1 && (
+          <details className="chess-chart-toggle">
+            <summary>Show rating chart</summary>
+            <RatingChart points={rapid.points} peak={rapid.peak} />
+          </details>
+        )}
       </section>
 
       <section id="contact" className="contact">
