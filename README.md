@@ -1,20 +1,21 @@
 # dhruval.dev
 
-Personal portfolio. Static Next.js export deployed to Cloudflare Workers (static assets).
+Personal portfolio. Next.js, deployed on Vercel.
 
-## Build
+## Develop
 
 ```bash
+npm run dev
 npm run build
 ```
 
-Output goes to `out/` — a static export (`output: "export"` in `next.config.ts`). No API routes, no middleware; redirects are handled entirely by `public/_redirects`, which is copied into `out/` on build.
+The home page is prerendered and regenerated at most once a day, which refreshes the chess.com rating chart.
 
 ## Environment
 
-- `NEXT_PUBLIC_GA_ID` — Google Analytics 4 measurement ID (e.g. `G-XXXXXXXXXX`), read at build time and baked into the static output by `@next/third-parties`'s `GoogleAnalytics` component. Set in `.env.production` (gitignored).
+- `NEXT_PUBLIC_GA_ID`: Google Analytics 4 measurement ID (e.g. `G-XXXXXXXXXX`), read at build time. Set it in Vercel under Project Settings → Environment Variables. It only loads on `dhruval.dev`.
 
-## Redirects (`public/_redirects`)
+## Redirects (`next.config.ts`)
 
 | Path  | Destination |
 |-------|-------------|
@@ -23,12 +24,12 @@ Output goes to `out/` — a static export (`output: "export"` in `next.config.ts
 | `/x`  | X profile |
 | `/li` | LinkedIn profile |
 
-## Deploy (Cloudflare Workers)
+## SEO
 
-```bash
-npm run build
-npx wrangler dev      # verify locally
-npx wrangler deploy   # ship
-```
+- `app/layout.tsx`: title, description, canonical URL, Open Graph
+- `app/page.tsx`: JSON-LD (`ProfilePage` / `Person`)
+- `app/sitemap.ts`, `app/robots.ts`
 
-Config lives in `wrangler.jsonc`: serves `./out` as static assets, `not_found_handling: "404-page"`, custom domain route for `dhruval.dev`.
+## Deploy
+
+Vercel builds every push: `main` goes to production, other branches get a preview URL.

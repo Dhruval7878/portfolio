@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Ubuntu } from "next/font/google";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import Analytics from "@/components/Analytics";
 import "./globals.css";
 
@@ -11,13 +13,17 @@ const sans = Ubuntu({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dhruval.dev"),
-  title: "Dhruval — full-stack engineer",
+  title: "Dhruval Patadiya — full-stack engineer in Bengaluru",
   description:
-    "Full-stack engineer in Bengaluru. Real-time systems, WebRTC calling, notifications, and applied AI.",
+    "Dhruval Patadiya is a full-stack engineer in Bengaluru. Mobile apps with Flutter, Node.js backends, WebRTC calling and applied AI.",
+  alternates: { canonical: "/" },
+  authors: [{ name: "Dhruval Patadiya", url: "https://dhruval.dev" }],
   openGraph: {
-    title: "Dhruval — full-stack engineer",
+    title: "Dhruval Patadiya — full-stack engineer in Bengaluru",
     description: "Build things, break things, repeat.",
     url: "https://dhruval.dev",
+    siteName: "Dhruval Patadiya",
+    type: "website",
     images: [
       {
         url: "/og.png?v=20260929",
@@ -29,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dhruval — full-stack engineer",
+    title: "Dhruval Patadiya — full-stack engineer in Bengaluru",
     description: "Build things, break things, repeat.",
     images: ["/og.png?v=20260929"],
   },
@@ -53,7 +59,11 @@ export default function RootLayout({
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
   return (
     <html lang="en" className={sans.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <VercelAnalytics />
+        <SpeedInsights />
+      </body>
       {gaId && <Analytics gaId={gaId} />}
     </html>
   );
